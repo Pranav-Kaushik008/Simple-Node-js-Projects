@@ -4,9 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add New Task</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
     <%- include ('navbar') %>
-    <h1>Add Task Page</h1>
+
+    <div class="container">
+        <h1>Add Task Page</h1>
+        <form class="todo-form" action="/add" method="POST">
+            <input class="input" type="text" name="task" placeholder="Enter Task Title" required>
+            <br>
+            <br>
+            <textarea class="input" name="description" placeholder="Enter Task Description" required></textarea>
+            </textarea>
+            <br>
+            <br> 
+            <button class="btn" type="submit">Add New Task</button>
+    </div>
 </body>
 </html>

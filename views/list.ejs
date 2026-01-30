@@ -4,9 +4,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>To-Do List</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
     <%-include ('navbar') %>
-    <h1>To-Do List Page</h1>
+    
+    <div class = "container">
+        <h1>To-Do List Page</h1>
+        <form action = "/delete-multiple" method="POST">
+            <button class="deleted-tasks">Delete Selected Tasks</button>
+        <ul class = "task-list">
+            <% for(let task=0;task < result.length;task++){ %>
+                <li class = "task-item">
+                    <div class = "task-title">
+                        <%= result[task].task %> 
+                    </div>
+                    <div class = "task-description">
+                        <%= result[task].description %>
+                    </div>
+                    <input type="checkbox" name="selectedTask" value="<%= result[task]._id %>" id="">
+                    <a href="/delete/<%= result[task]._id %>" class = "delete-item">Delete</a>
+                    <a href="/update/<%= result[task]._id %>" class = "update-item">Update</a>
+                </li>
+            <% } %>
+        </ul>
+        </form>
+    </div>
 </body>
 </html>

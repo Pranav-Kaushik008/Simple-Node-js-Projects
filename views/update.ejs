@@ -4,9 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Update Task</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
     <%- include ('navbar') %>
-    <h1>Update Task Page</h1>
+    
+    <div class="container">
+        <h1>Update Task Page</h1>
+        <form class="todo-form" action="/update/<%= task._id %>" method="POST">
+            <input value = "<%= task.task %>" class="input" type="text" name="task" placeholder="Enter New Task Title" required>
+            <br>
+            <br>
+            <textarea class="input" name="description" placeholder="Enter New Task Description" required><%= task.description %></textarea>
+            <br>
+            <br> 
+            <button class="btn" type="submit">Update Task</button>
+    </div>
 </body>
 </html>
